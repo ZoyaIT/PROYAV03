@@ -1,0 +1,36 @@
+@* <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📝 Mis Tareas</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <a href="/">📝 Mis Tareas</a>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html> *@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - 🛒 Lista de la Compra</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <a href="/Productos">🛒 Mi Lista de la Compra</a>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

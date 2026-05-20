@@ -1,0 +1,40 @@
+@model TodoMVC.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalle del producto";
+}
+
+<div class="container container-sm">
+    <h1>🔍 Detalle del producto</h1>
+    
+    <div class="detalle-card">
+        <div class="detalle-item">
+            <strong>ID:</strong> @Model.Id
+        </div>
+        <div class="detalle-item">
+            <strong>Nombre:</strong> @Model.Nombre
+        </div>
+        <div class="detalle-item">
+            <strong>Cantidad:</strong> @Model.Cantidad
+        </div>
+        <div class="detalle-item">
+            <strong>Categoría:</strong> @Model.Categoria
+        </div>
+        <div class="detalle-item">
+            <strong>Estado:</strong> 
+            @if (Model.Comprado)
+            {
+                <span class="estado-comprado">✅ Comprado</span>
+            }
+            else
+            {
+                <span class="estado-pendiente">⏳ Pendiente</span>
+            }
+        </div>
+    </div>
+    
+    <div class="form-actions">
+        <a href="/Productos/Editar/@Model.Id" class="btn btn-warning">Editar</a>
+        <a href="/Productos" class="btn">Volver a la lista</a>
+    </div>
+</div>

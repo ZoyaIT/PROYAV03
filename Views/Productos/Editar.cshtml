@@ -1,0 +1,48 @@
+@model TodoMVC.Models.Producto
+
+@{
+    ViewData["Title"] = "Editar producto";
+}
+
+<div class="container container-sm">
+    <h1>✏️ Editar producto</h1>
+
+    <form method="post" action="/Productos/Editar">
+        <input type="hidden" name="Id" value="@Model?.Id" />
+        
+        <div class="form-group">
+            <label for="Nombre">Nombre del producto *</label>
+            <input type="text" id="Nombre" name="Nombre" value="@Model?.Nombre" required />
+            @if (ViewData.ModelState.ContainsKey("Nombre"))
+            {
+                <span class="error-message">@ViewData.ModelState["Nombre"]?.Errors.FirstOrDefault()?.ErrorMessage</span>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="Cantidad">Cantidad *</label>
+            <input type="number" id="Cantidad" name="Cantidad" value="@Model?.Cantidad" min="1" required />
+            @if (ViewData.ModelState.ContainsKey("Cantidad"))
+            {
+                <span class="error-message">@ViewData.ModelState["Cantidad"]?.Errors.FirstOrDefault()?.ErrorMessage</span>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="Categoria">Categoría</label>
+            <select id="Categoria" name="Categoria">
+                <option value="General" selected="@(Model?.Categoria == "General")">General</option>
+                <option value="Lácteos" selected="@(Model?.Categoria == "Lácteos")">Lácteos</option>
+                <option value="Carnicería" selected="@(Model?.Categoria == "Carnicería")">Carnicería</option>
+                <option value="Frutas" selected="@(Model?.Categoria == "Frutas")">Frutas y Verduras</option>
+                <option value="Limpieza" selected="@(Model?.Categoria == "Limpieza")">Limpieza</option>
+                <option value="Bebidas" selected="@(Model?.Categoria == "Bebidas")">Bebidas</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Actualizar producto</button>
+            <a href="/Productos" class="btn">Cancelar</a>
+        </div>
+    </form>
+</div>

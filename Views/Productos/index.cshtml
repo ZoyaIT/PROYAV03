@@ -1,0 +1,53 @@
+@model List<TodoMVC.Models.Producto>
+
+@{
+    ViewData["Title"] = "Mi Lista de la Compra";
+    var filtro = ViewBag.FiltroActual ?? "todos";
+}
+
+<div class="container">
+    <div class="card-header">
+        <h1> Mi Lista de la Compra</h1>
+        <a href="/Productos/Crear" class="btn btn-primary">+ Añadir producto</a>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="filtros">
+        <a href="/Productos/Index?filtro=todos" class="btn-filter @(filtro == "todos" ? "active" : "")">Todos</a>
+        <a href="/Productos/Index?filtro=pendientes" class="btn-filter @(filtro == "pendientes" ? "active" : "")">Pendientes</a>
+        <a href="/Productos/Index?filtro=comprados" class="btn-filter @(filtro == "comprados" ? "active" : "")">Comprados</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="empty">✨ ¡Tu lista está vacía! Añade productos para empezar.</p>
+    }
+    else
+    {
+        <ul class="product-list">
+            @foreach (var producto in Model)
+            {
+                <li class="product-item @(producto.Comprado ? "comprado" : "")">
+                    <div class="product-info">
+                        <span class="product-name">
+                            @(producto.Comprado ? "✅" : "⬜") @producto.Nombre
+                        </span>
+                        <span class="product-details">
+                             Cantidad: @producto.Cantidad | 🏷️ @producto.Categoria
+                        </span>
+                    </div>
+                    <span class="product-actions">
+                        <a href="/Productos/Detalle/@producto.Id" class="btn btn-info">Detalle</a>
+                        <a href="/Productos/Editar/@producto.Id" class="btn btn-warning">Editar</a>
+                        @if (!producto.Comprado)
+                        {
+                            <a href="/Productos/Comprar/@producto.Id" class="btn btn-success">Comprar</a>
+                        }
+                        <a href="/Productos/Eliminar/@producto.Id" class="btn btn-danger"
+                           onclick="return confirm('¿Eliminar este producto?')">Eliminar</a>
+                    </span>
+                </li>
+            }
+        </ul>
+    }
+</div>

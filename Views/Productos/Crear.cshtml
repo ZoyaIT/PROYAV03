@@ -1,0 +1,47 @@
+@model TodoMVC.Models.Producto
+
+@{
+    ViewData["Title"] = "Añadir producto";
+}
+
+<div class="container container-sm">
+    <h1>➕ Añadir producto</h1>
+
+    <form method="post" action="/Productos/Crear">
+        <div class="form-group">
+            <label for="Nombre">Nombre del producto *</label>
+            <input type="text" id="Nombre" name="Nombre" value="@Model?.Nombre" 
+                   placeholder="Ej: Leche, Pan, Huevos..." autofocus required />
+            @if (ViewData.ModelState.ContainsKey("Nombre"))
+            {
+                <span class="error-message">@ViewData.ModelState["Nombre"]?.Errors.FirstOrDefault()?.ErrorMessage</span>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="Cantidad">Cantidad *</label>
+            <input type="number" id="Cantidad" name="Cantidad" value="@(Model?.Cantidad ?? 1)" min="1" required />
+            @if (ViewData.ModelState.ContainsKey("Cantidad"))
+            {
+                <span class="error-message">@ViewData.ModelState["Cantidad"]?.Errors.FirstOrDefault()?.ErrorMessage</span>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="Categoria">Categoría</label>
+            <select id="Categoria" name="Categoria">
+                <option value="General">General</option>
+                <option value="Lácteos">Lácteos</option>
+                <option value="Carnicería">Carnicería</option>
+                <option value="Frutas">Frutas y Verduras</option>
+                <option value="Limpieza">Limpieza</option>
+                <option value="Bebidas">Bebidas</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar producto</button>
+            <a href="/Productos" class="btn">Cancelar</a>
+        </div>
+    </form>
+</div>
